@@ -14,11 +14,38 @@ pipeline {
             }
         }
 
-        stage('Terraform Init & Apply') {
+        stage('Terraform Init') {
+            steps {
+                echo 'Initializing Terraform...'
+                sh 'terraform init'
+            }
+        }
+
+        stage('Terraform Format') {
+            steps {
+                echo 'Formating Terraform...'
+                sh 'terraform fmt'
+            }
+        }
+
+        stage('Terraform Validate') {
+            steps {
+                echo 'Validating Terraform...'
+                sh 'terraform validate'
+            }
+        }
+
+        stage('Terraform Plan') {
+            steps {
+                echo 'Planning Terraform...'
+                sh 'terraform plan'
+            }
+        }
+
+        stage('Apply') {
             steps {
                 echo 'Provisioning infrastructure with Terraform...'
-                sh 'terraform init'
-                sh 'terraform apply -auto-approve'
+                sh 'terraform apply'
             }
         }
 
