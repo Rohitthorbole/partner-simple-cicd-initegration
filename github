@@ -1,1 +1,33 @@
 GitHub
+
+🚀 Git Init vs Git Clone
+
+git init
+
+Use when you are starting a brand‑new repo locally.
+It creates a .git folder in your directory, making it a Git repository.
+After that, you connect it to GitHub with git remote add origin <url>.
+
+git clone
+
+Use when the repo already exists on GitHub.
+It downloads the repo and automatically sets up the remote connection.
+No need for git init here — clone already initializes everything.
+
+👉 Rule of Thumb:
+
+If repo exists on GitHub → git clone
+If repo starts locally → git init then git remote add origin
+
+📂 About Directories
+If you run git init in /abc, then /abc becomes a Git repo.
+Any subfolder inside /abc is still part of the same repo.
+But if you cd into a new folder outside /abc and run git add ., it won’t work — because Git only tracks files inside the repo where .git exists.
+
+👉 Golden Rule: Always run Git commands from inside the repo root (where .git lives). Subfolders are fine, but outside that repo, Git won’t know what’s happening.
+
+🔗 Connecting Local to GitHub (Repo Example)
+
+git remote add origin https://github.com/<username>/<terraform-repo>.git
+git branch -M main
+git push -u origin main
